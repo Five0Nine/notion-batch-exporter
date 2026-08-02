@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notion-batch-exporter"
+version = "0.3.0"
+description = "Export multiple Notion pages and their subpages to local PDF files."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Codex"}]
+dependencies = [
+  "Pillow>=10.0",
+  "playwright>=1.50",
+  "pypdf>=5.0",
+  "reportlab>=4.2",
+  "rich>=13.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+notion-export = "notion_batch_exporter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
